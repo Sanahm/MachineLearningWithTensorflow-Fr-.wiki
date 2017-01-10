@@ -2,6 +2,7 @@
 
 # Introduction
 Dans ce tutoriel nous allons montrer un exemple d'utilisation du tensorflow de google à travers un exemple d'application sur l'apprentissage de données à travers un model linéaire de graphe. La base de données considérée ici est le MNIST.
+> N'hésitez pas à lire les commentaires entre les lignes de codes. C'est surtout là que vous trouverez les bonnes explications
 
 # L'apprentissage
 **1. Importation des librairies**
@@ -203,10 +204,7 @@ with tf.Session() as sess:
     plot_weights(sess)
     plt.show()
     plt.close()
-```
-	
-	
-	
+```	
 	
 **6. Quelques fonctions intéressantes**
 ```Python
@@ -258,7 +256,7 @@ def print_accuracy(data,session):
 def print_unmatched(session,feed_dict,data):
     predict,predict_cls = session.run([predictions,y_pred_cls],feed_dict = feed_dict)
     #predict rappelons le contient des valeurs true ou false indiquant les prédictions qui matchent ou pas
-    #pour récupérer les images qui ne matchent pas il suffit de réperer les éléments dont la valeur est False
+    #pour récupérer les images qui ne matchent pas il suffit de répérer les éléments dont la valeur est False
     false = (predict == False) #une manière chouette de récupérer les valeurs False de predict
     images = data.images[false] # images contient les images qu'on a mal détecter
     cls_pred = predict_cls[false]
@@ -268,7 +266,7 @@ def print_unmatched(session,feed_dict,data):
 def print_matched(session,feed_dict,data):
     predict,predict_cls = session.run([predictions,y_pred_cls],feed_dict = feed_dict)
     #predict rappelons le contient des valeurs true ou false indiquant les prédictions qui matchent ou pas
-    #pour récupérer les images qui ne matchent pas il suffit de réperer les éléments dont la valeur est False
+    #pour récupérer les images qui ne matchent pas il suffit de répérer les éléments dont la valeur est False
     true = (predict == True) #une manière chouette de récupérer les valeurs False de predict
     images = data.images[true] # images contient les images qu'on a mal détecter
     cls_pred = predict_cls[true]
